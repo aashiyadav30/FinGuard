@@ -217,6 +217,4 @@ Detailed technical documentation is available in the [`docs/`](./docs) folder:
 
 ---
 
-## 🎖 
-
 *Developed with focus on transparency, explainability, high performance, and enterprise audit readiness.*
