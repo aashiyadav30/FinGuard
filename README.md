@@ -73,50 +73,46 @@ Clean, official UI adhering to government website design guidelines (GIGW compli
 ## 🏗 System Architecture
 
 ```mermaid
-graph TB
-    subgraph "User Browser"
-        UI[Next.js 16 Web Portal]
+graph TD
+    subgraph Frontend["Next.js 16 Portal"]
+        UI["User Interface"]
+        DB["Dashboard Page"]
+        UP["Upload Page"]
+        AN["Analysis Page"]
+        RP["Reports Page"]
     end
 
-    subgraph "Frontend — app/"
-        DB[Dashboard /dashboard]
-        UP[Upload /upload]
-        AN[Analysis /analysis]
-        RP[Reports /reports]
-        AU[Audit /audit]
+    subgraph Backend["FastAPI REST API"]
+        API_UP["POST /api/upload"]
+        API_AN["POST /api/analyze"]
+        API_ST["GET /api/stream"]
+        API_DOC["GET /api/analysis"]
+        API_DB["GET /api/dashboard"]
     end
 
-    subgraph "Backend — FastAPI"
-        MAIN[main.py — Entry Point]
-        R_UP[/api/upload]
-        R_AN[/api/analyze]
-        R_ST[/api/stream/:job_id]
-        R_DOC[/api/analysis/:doc_id]
-        R_DB[/api/dashboard]
-        R_RP[/api/reports]
+    subgraph AI["LangGraph AI Engine"]
+        OCR["PyMuPDF OCR Parser"]
+        A1["Agent 1: Document Intelligence"]
+        A2["Agent 2: Fraud Investigation"]
+        A3["Agent 3: Risk Assessment"]
+        A4["Agent 4: Decision & Compliance"]
     end
 
-    subgraph "AI Orchestration Engine"
-        WF[LangGraph Workflow]
-        A1[Agent 1: Document Intelligence]
-        A2[Agent 2: Fraud Investigation]
-        A3[Agent 3: Risk Assessment]
-        A4[Agent 4: Decision & Compliance]
+    subgraph Database["Relational Storage"]
+        DB_DOC["documents Table"]
+        DB_ANA["analysis Table"]
+        DB_LOG["agent_logs Table"]
     end
 
-    subgraph "Services & Storage"
-        OCR[PyMuPDF OCR Engine]
-        SQLDB[(SQLAlchemy ORM / SQLite / PostgreSQL)]
-    end
-
-    UI --> DB & UP & AN & RP & AU
-    UP --> R_UP --> OCR --> SQLDB
-    AN --> R_AN --> WF
-    WF --> A1 --> A2 --> A3 --> A4 --> SQLDB
-    R_ST --SSE Live Stream--> AN
-    R_DOC --> SQLDB
-    R_DB --> SQLDB
-    R_RP --> SQLDB
+    UI --> UP & DB & AN & RP
+    UP --> API_UP --> OCR --> DB_DOC
+    AN --> API_AN --> A1
+    A1 --> A2 --> A3 --> A4
+    A4 --> DB_ANA
+    A1 & A2 & A3 & A4 --> DB_LOG
+    API_ST -.-> AN
+    API_DOC --> DB_ANA & DB_DOC
+    API_DB --> DB_DOC & DB_ANA
 ```
 
 ---
