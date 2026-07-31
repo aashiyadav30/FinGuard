@@ -217,8 +217,6 @@ Detailed technical documentation is available in the [`docs/`](./docs) folder:
 
 ---
 
-## 🎖 Hackathon & Event
-
-Built for the **Singapore × India Fintech Hackathon 2026**.
+## 🎖 
 
 *Developed with focus on transparency, explainability, high performance, and enterprise audit readiness.*
