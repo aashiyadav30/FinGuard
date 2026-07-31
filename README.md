@@ -24,17 +24,6 @@ The platform replaces slow, error-prone manual document reviews with a **1.8-sec
 
 ---
 
-## 🚨 Problem Statement
-
-Financial fraud in procurement, invoicing, and vendor payments costs organizations billions of dollars annually. Current industry challenges include:
-
-- **Manual Verification Bottlenecks**: Finance teams manually review thousands of invoices and purchase orders per month, causing audit fatigue and human oversight.
-- **Duplicate & Near-Duplicate Billing**: Fraudulent vendors submit near-identical invoices across business units or billing cycles to exploit fragmented accounting systems.
-- **Vendor Bank Account Tampering**: Beneficiary bank details are silently modified days prior to payment processing, redirecting funds to unverified accounts.
-- **Black-Box AI Limitations**: Traditional machine learning models output opaque "High Risk" scores without evidence trails — making them inadmissible for statutory audits and court enforcement.
-
----
-
 ## ✨ Key Features & Capabilities
 
 ### 🔍 PyMuPDF OCR & Entity Extraction Engine
