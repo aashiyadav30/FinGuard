@@ -1,4 +1,5 @@
-export const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api'
+const rawBase = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000').replace(/\/+$/, '')
+export const API_BASE = rawBase.endsWith('/api') ? rawBase : `${rawBase}/api`
 
 export async function uploadDocument(file: File | null, docType: string, presetKey?: string) {
   const formData = new FormData()
