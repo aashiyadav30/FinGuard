@@ -20,13 +20,14 @@ app = FastAPI(
     description="Backend API powered by FastAPI & LangGraph multi-agent architecture."
 )
 
-# Enable CORS for Next.js frontend
+# Enable CORS for Next.js frontend (production compatible)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
+    allow_origin_regex=".*"
 )
 
 # Include API endpoints
